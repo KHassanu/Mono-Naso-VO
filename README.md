@@ -1,2 +1,2 @@
-# Mono-Endo-VO
+# Mono-Naso-VO
 Monocular visual odometry for endoscopic purposes based on the Endo-Depth-and-Motion framework from Recasens et al. and optimized using SOTA depth estimators. This repository shows the deliverables for the MSc assignment "Visual Odometry on Nasal-Endoscopic Videos from Head and Neck Oncology" at the RAM department of the University of Twente. It contains the used code, demonstrations of the best results, reporting of the methods and appendix with calibration notes and parameter settings.

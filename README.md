@@ -1,5 +1,5 @@
 # Mono-Naso-VO
-Monocular visual odometry for endoscopic purposes based on the Endo-Depth-and-Motion framework from Recasens et al. and optimized using SOTA depth estimators. This repository shows the deliverables for the MSc assignment "Visual Odometry on Nasal-Endoscopic Videos from Head and Neck Oncology" at the RAM department of the University of Twente. It contains notebooks and scripts used to analyse depth estimation, tracking, reconstruction, and evaluation.
+Monocular visual odometry for nasal endoscopic purposes based on the Endo-Depth-and-Motion framework from Recasens et al. and optimized using SOTA depth estimators. This repository shows the deliverables for the MSc assignment "Visual Odometry on Nasal-Endoscopic Videos from Head and Neck Oncology" at the RAM department of the University of Twente. It contains notebooks and scripts used to analyse depth estimation, tracking, reconstruction, and evaluation.
 
 ## Contents
 
@@ -14,4 +14,4 @@ Monocular visual odometry for endoscopic purposes based on the Endo-Depth-and-Mo
 ## Data
 
 The SCARED and FEES datasets, model weights, and generated results are
-stored separately and are not included in this repository.
+stored separately in OneDrive and are not included in this repository.

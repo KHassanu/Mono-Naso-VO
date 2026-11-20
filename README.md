@@ -1,7 +1,5 @@
-# Endoscopic visual odometry experiments
-
-Notebooks and scripts used to analyse depth estimation, tracking,
-reconstruction, and evaluation for my MSc endoscopy project.
+# Mono-Naso-VO
+Monocular visual odometry for endoscopic purposes based on the Endo-Depth-and-Motion framework from Recasens et al. and optimized using SOTA depth estimators. This repository shows the deliverables for the MSc assignment "Visual Odometry on Nasal-Endoscopic Videos from Head and Neck Oncology" at the RAM department of the University of Twente. It contains notebooks and scripts used to analyse depth estimation, tracking, reconstruction, and evaluation.
 
 ## Contents
 
@@ -10,6 +8,7 @@ reconstruction, and evaluation for my MSc endoscopy project.
 - `notebooks/tracking/`: trajectory analysis and postprocessing
 - `notebooks/reconstruction/`: 3D rendering and postprocessing
 - `notebooks/evaluation/`: depth and rendering metrics
+- `notebooks/miscellaneous/`: auxiliary functions
 - `scripts/`: supporting scripts
 
 ## Data

@@ -11,6 +11,10 @@ Monocular visual odometry for nasal endoscopic purposes based on the Endo-Depth-
 - `notebooks/miscellaneous/`: auxiliary functions
 - `scripts/`: supporting scripts
 
+# Step-by-step guide
+
+The baseline depth-assisted VO framework used is Endo-Depth-and-Motion (add link). 
+
 ## Data
 
 The SCARED and FEES datasets, model weights, and generated results are

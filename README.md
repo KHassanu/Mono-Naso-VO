@@ -17,5 +17,4 @@ The baseline depth-assisted VO framework used is Endo-Depth-and-Motion (add link
 
 ## Data
 
-The SCARED and FEES datasets, model weights, and generated results are
-stored separately in OneDrive and are not included in this repository.
+The SCARED and FEES datasets, model weights, and generated results are stored separately in OneDrive (add link) and are not included in this repository.

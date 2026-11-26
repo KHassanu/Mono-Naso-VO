@@ -13,7 +13,7 @@ Monocular visual odometry for nasal endoscopic purposes based on the Endo-Depth-
 
 # Step-by-step guide
 
-The baseline depth-assisted VO framework used is Endo-Depth-and-Motion (https://github.com/UZ-SLAMLab/Endo-Depth-and-Motion). Its baseline depth estimator Endo-Depth was successively replaced with Depth-Anything-V2 (https://github.com/DepthAnything/Depth-Anything-V2) and Depth Anything 3 (https://github.com/ByteDance-Seed/Depth-Anything-3) to evaluate the performance of depth foundation models on endoscopic data. 
+The depth-assisted VO framework used is Endo-Depth-and-Motion (https://github.com/UZ-SLAMLab/Endo-Depth-and-Motion). Its baseline depth estimator Endo-Depth was successively replaced with Depth-Anything-V2 (https://github.com/DepthAnything/Depth-Anything-V2) and Depth Anything 3 (https://github.com/ByteDance-Seed/Depth-Anything-3) to evaluate the performance of depth foundation models on endoscopic data and its downstream influence on visual odometry. 
 
 - `preprocessing`: Preprocessing.ipynb lays out the steps to be followed, namely metadata extraction, sequencing and cropping. Then, intrinsics can be estimated with either OpenCV or COLMAP (https://github.com/colmap/colmap) for later use in Endo-Motion.
 - `depth_estimation/Endo-Depth`: ...
@@ -23,4 +23,4 @@ The baseline depth-assisted VO framework used is Endo-Depth-and-Motion (https://
 
 ## Data
 
-The datasets used, model weights (Endo-Depth), and generated results are stored separately in a OneDrive (add link) and are not included in this repository.
+The datasets used, model weights (Endo-Depth), and generated results are stored separately in a OneDrive (https://universiteittwente-my.sharepoint.com/:f:/r/personal/k_hassanu_student_utwente_nl/Documents/Visual%20odometry%20naso-endoscopy?d=w3ffaf36ad89f469691da8d7f2fc42e45&csf=1&web=1&e=HtixLE) and are not included in this repository.

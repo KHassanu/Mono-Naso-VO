@@ -10,7 +10,7 @@ Monocular visual odometry for nasal endoscopic purposes based on the Endo-Depth-
 - `notebooks/evaluation/`: depth and 3D reconstruction metrics
 - `notebooks/miscellaneous/`: auxiliary functions for data transferral and frames-to-video
 - `scripts/`: supporting Py scripts
-- `terminal commands/`: CLI commands for EDAM, DAV2 and evo
+- `terminal_commands/`: CLI commands for EDAM, DAV2 and evo
 
 # Step-by-step guide
 

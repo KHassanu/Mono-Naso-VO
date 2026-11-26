@@ -1,0 +1,109 @@
+1. ENDO-DEPTH-AND-MOTION
+(Start point in terminal)
+(base) jovyan@046a91ae89c7:~$
+
+(Some helper commands)
+uname -a (Linux Ubuntu)
+python --version
+pip show open3d
+cd ..
+cd EDAM
+python -c "import torch; print(torch.__version__, torch.version.cuda)"
+python -c "import torch, torchvision, torchaudio; print(torch.__version__, torchvision.__version__, torchaudio.__version__, torch.version.cuda)"
+conda info --envs
+Ctrl+C (KeyBoardInterrupt)
+python EDAM/apps/volumetric_fusion/__main__.py (to get example usage)
+lscpu (which cpu is used)
+jupyter execute .ipynb (terminal command for jupyter notebooks)
+
+(Start installation commands)
+conda create -n edam python=3.6
+conda activate edam
+conda install -c conda-forge opencv=4.2.0
+pip install -r EDAM/requirements.txt
+pip install torch==1.7.0 torchvision==0.8.0 torchaudio==0.7.0 (cuda 10.2)
+
+(Endo-Depth-and-Motion commands)
+DEPTH_ESTIMATE 
+usage: __main__.py [-h] [--image_path IMAGE_PATH] [--ext EXT] [--no_cuda]
+                   [--model_path MODEL_PATH] [--output_path OUTPUT_PATH] [--scale SCALE]
+                   [--output_type {grayscale,color}] [--saturation_depth SATURATION_DEPTH] 
+
+TRACKING_OURS (photometric)
+usage: __main__.py [-h] [-i INPUT_ROOT_DIRECTORY] [-d DEVICE] [-fr RATIO_FRAME_KEYFRAME]
+                   [-s START_SCENE] [-o FOLDER_OUTPUT] [-st SCALES_TRACKING]
+
+TRACKING_OPEN3D (geometric)
+usage: __main__.py [-h] [-i INPUT_ROOT_DIRECTORY] [-d DEVICE] [-fr RATIO_FRAME_KEYFRAME]
+                   [-o FOLDER_OUTPUT] [-t {point-to-point,point-to-plane,park,steinbrucker}] [-r]
+
+VOLUMETRIC_FUSION
+usage: __main__.py [-h] [-o OUTPUT_ROOT_DIRECTORY] [-i INPUT_ODOMETRY_FILE]
+
+(Use examples in Jupyter terminal)
+(FEES)
+python EDAM/apps/depth_estimate/__main__.py --image_path EDAM/FEES_N_003segB4x5 --model_path EDAM/test_models/test26/epoch8 --output_path EDAM/output/FEES_N_003_ED_5f
+
+python EDAM/apps/tracking_ours/__main__.py -i Endo_Motion_test_data/FEES/scene_ED -o Endo_Motion_results/run67
+
+python EDAM/apps/volumetric_fusion/__main__mp4_v2.py -o Endo_Motion_test_data/FEES/scene_ED/scene -i Endo_Motion_results/run66/20260915-193614.pkl
+
+(SCARED)
+python EDAM/apps/depth_estimate/__main__.py --image_path Datasets/SCARED/Data2/KeyFrame1/color --model_path EDAM/test_models/test16/epoch8 --output_path EDAM/output/SCARED/SCARED_mono_test16_GPU 
+(Create output folder beforehand)
+
+python EDAM/apps/tracking_ours/__main__.py -i Endo_Motion_test_data/SCARED/scene_DAV2 -o Endo_Motion_results/run64                     
+(# EM run no., plus don't have to create folder /run.. beforehand)
+
+python EDAM/apps/volumetric_fusion/__main__mp4_v2.py -o Endo_Motion_test_data/SCARED/scene_DA3/scene -i Endo_Motion_results/run59/20260505-131902.pkl
+(Don't have to create output folder beforehand)
+
+
+
+
+
+2. DEPTH-ANYTHING-V2
+python run_video.py \
+  --encoder <vits | vitb | vitl | vitg> \
+  --video-path assets/examples_video --outdir video_depth_vis \
+  [--input-size <size>] [--pred-only] [--grayscale]
+
+--input-size should be the shortest side of the image, DA2 keeps the aspect ratio for the output the same
+--pred-only to get only colored heat map without the original frame attached on the left
+--grayscale is not needed because it is only gray colored, real depth values are stored in .bin files
+
+(Installation commands)
+git clone https://github.com/DepthAnything/Depth-Anything-V2
+cd Depth-Anything-V2
+pip install -r requirements.txt
+
+(Example usage)
+python run.py --encoder vitl --img-path FEES_N_crop/FEES_N_003_crop --outdir depth_FEES3x2lowres --input-size 348 --pred-only
+python run.py --encoder vits --img-path SCARED/colorD2K1 --outdir output_SCARED/disparity_vits_GPU_220 --input-size 220 --pred-only 
+
+
+
+
+3. EVO
+python -m pip install git+https://github.com/MichaelGrupp/evo.git
+export PATH="$HOME/.local/bin:$PATH"
+cd Postprocessing
+
+(example use)
+evo_traj tum est_da3_run73_segB.txt --ref=gt.txt -p --plot_mode=xyz --align --correct_scale --save_plot traj_run73.pdf 
+evo_ape tum gt.txt est_da3_run73_segB.txt -va -p --plot_mode xyz -as --save_results SCARED_D2K1_run73_ape.zip 
+evo_rpe tum gt.txt est_da3_run73_segB.txt -v -p --plot_mode xyz -as --save_results SCARED_D2K1_run73_rpe.zip
+evo_res SCARED_D2K1_run73_rpe.zip -p --save_plot rpe.pdf --save_table table3.csv
+
+(configuration of evo_traj)
+evo_config show 
+(change these;
+plot_pose_correspondences
+plot_seaborn_style
+plot_start_end_markers
+plot_trajectory_length_unit)
+
+evo_config set plot_pose_correspondences true
+evo_config set plot_seaborn_style whitegrid
+evo_config set plot_start_end_markers true
+evo_config set plot_trajectory_length_unit mm

@@ -28,4 +28,4 @@ The depth-assisted VO framework used is Endo-Depth-and-Motion (https://github.co
 
 ## Data
 
-The datasets used, model weights (Endo-Depth), and generated results are stored separately in a OneDrive (https://universiteittwente-my.sharepoint.com/:f:/r/personal/k_hassanu_student_utwente_nl/Documents/Visual%20odometry%20naso-endoscopy?d=w3ffaf36ad89f469691da8d7f2fc42e45&csf=1&web=1&e=HtixLE) and are not included in this repository.
+The datasets used, model weights (Endo-Depth), and generated results are stored separately in a OneDrive (https://universiteittwente-my.sharepoint.com/:f:/r/personal/k_hassanu_student_utwente_nl/Documents/Visual%20odometry%20naso-endoscopy?d=w3ffaf36ad89f469691da8d7f2fc42e45&csf=1&web=1&e=HtixLE) and are not included in this repository. The ppt presentations in the OneDrive serve as guides for the generated results.
